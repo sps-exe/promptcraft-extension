@@ -1,0 +1,21 @@
+/* PromptCraft Elite — content.css (v4)
+   Minimal — almost everything is inline JS.
+   This file only handles the toast animation. */
+
+@keyframes pc-up {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#pc-toast {
+    animation: pc-up 0.2s ease forwards;
+}
+
+/* Button hover handled in JS onmouseover/onmouseout */

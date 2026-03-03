@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PromptCraft Elite</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <div class="popup">
+
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <img src="icons/icon48.png" alt="PromptCraft" class="logo-icon" />
+                <div>
+                    <h1 class="logo-title">PromptCraft</h1>
+                    <p class="logo-sub">Elite</p>
+                </div>
+            </div>
+            <div id="api-status" class="status-badge status-unknown">
+                <span class="status-dot"></span>
+                <span id="status-text">Checking…</span>
+            </div>
+        </header>
+
+        <!-- API Key -->
+        <section class="section">
+            <label class="label" for="api-key-input">Groq API Key</label>
+            <div class="input-row">
+                <input id="api-key-input" type="password" placeholder="gsk_…" autocomplete="off" spellcheck="false"
+                    class="input" />
+                <button id="save-key-btn" class="btn-primary btn-sm">Save</button>
+            </div>
+            <p class="hint">
+                Get yours at <a href="https://console.groq.com" target="_blank" class="link">console.groq.com</a> — free
+            </p>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- Mode Selector -->
+        <section class="section">
+            <label class="label" for="mode-select">Enhancement Mode</label>
+            <div class="select-wrap">
+                <select id="mode-select" class="select">
+                    <option value="auto">✦ Auto Detect (Default)</option>
+                    <option value="code">⟨/⟩ Code</option>
+                    <option value="image">◈ Image / Visual</option>
+                    <option value="video">▶ Video / Cinematic</option>
+                    <option value="creative">✍ Creative Writing</option>
+                    <option value="email">✉ Email</option>
+                    <option value="analytical">◎ Analytical</option>
+                    <option value="persona">◉ Persona / Character</option>
+                </select>
+                <svg class="select-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2.5">
+                    <polyline points="6 9 12 15 18 9" />
+                </svg>
+            </div>
+            <!-- Manual mode badge — shown when mode != auto -->
+            <div id="manual-badge" class="manual-badge" style="display:none">
+                <span class="manual-dot"></span>
+                <span id="manual-badge-text">Manual Mode Active</span>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- Modifier toggles -->
+        <section class="section">
+            <p class="section-title">Modifiers</p>
+
+            <div class="toggle-row">
+                <div class="toggle-info">
+                    <span class="toggle-label">Strict Mode</span>
+                    <span class="toggle-desc">Compress &amp; clarify only — no expansions</span>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="toggle-strict" />
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="toggle-row" style="border-bottom:none">
+                <div class="toggle-info">
+                    <span class="toggle-label">Creative Boost</span>
+                    <span class="toggle-desc">Richer vocabulary and vivid framing</span>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="toggle-creative" />
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- Last run info -->
+        <section class="section section-row">
+            <span class="meta-label">Last Mode Used</span>
+            <span id="last-mode" class="meta-value">—</span>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <span>⌘ + Shift + E to enhance anywhere</span>
+        </footer>
+
+    </div>
+    <script src="popup.js"></script>
+</body>
+
+</html>
