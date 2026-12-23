@@ -362,32 +362,6 @@ body {
     color: var(--muted);
 }
 
-/* ── Manual Mode Badge ───────────────────────────────────────── */
-.manual-badge {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    margin-top: 8px;
-    padding: 5px 10px;
-    border-radius: 7px;
-    background: rgba(91, 146, 121, 0.1);
-    border: 1px solid rgba(91, 146, 121, 0.25);
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--green-lit);
-    letter-spacing: 0.05em;
-}
-
-.manual-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--green);
-    box-shadow: 0 0 6px var(--green);
-    flex-shrink: 0;
-    animation: blink 1.8s ease-in-out infinite;
-}
-
 @keyframes blink {
 
     0%,
@@ -399,26 +373,6 @@ body {
         opacity: 0.4;
     }
 }
-
-/* ── In-popup mini toast ─────────────────────────────────────── */
-.popup-toast {
-    position: fixed;
-    bottom: 10px;
-    left: 50%;
-    transform: translateX(-50%);
-    padding: 6px 14px;
-    border-radius: 8px;
-    background: rgba(91, 146, 121, 0.2);
-    border: 1px solid rgba(91, 146, 121, 0.3);
-    color: var(--green-lit);
-    font-size: 11px;
-    font-weight: 700;
-    white-space: nowrap;
-    pointer-events: none;
-    animation: pc-up 0.2s ease forwards;
-    z-index: 999;
-}
-
 
 .hint {
     font-size: 11px;
@@ -439,7 +393,11 @@ body {
 .footer {
     padding: 8px 16px 6px;
     font-size: 10px;
-    color: var(--muted);
+    color: #96a599;
     text-align: center;
     opacity: 0.6;
+}
+.switch input:focus-visible + .slider {
+    outline: 2px solid #8fc0a9;
+    outline-offset: 2px;
 }
