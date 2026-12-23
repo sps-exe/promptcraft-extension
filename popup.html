@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PromptCraft Elite</title>
+    <title>PromptCraft</title>
     <link rel="stylesheet" href="styles.css" />
 </head>
 
@@ -17,7 +17,7 @@
                 <img src="icons/icon48.png" alt="PromptCraft" class="logo-icon" />
                 <div>
                     <h1 class="logo-title">PromptCraft</h1>
-                    <p class="logo-sub">Elite</p>
+                    <p class="logo-sub">Prompt enhancer</p>
                 </div>
             </div>
             <div id="api-status" class="status-badge status-unknown">
@@ -29,13 +29,13 @@
         <!-- API Key -->
         <section class="section">
             <label class="label" for="api-key-input">Groq API Key</label>
-            <div class="input-row">
+            <form id="key-form" class="input-row">
                 <input id="api-key-input" type="password" placeholder="gsk_…" autocomplete="off" spellcheck="false"
                     class="input" />
-                <button id="save-key-btn" class="btn-primary btn-sm">Save</button>
-            </div>
+                <button class="btn-primary btn-sm">Save</button>
+            </form>
             <p class="hint">
-                Get yours at <a href="https://console.groq.com" target="_blank" class="link">console.groq.com</a> — free
+                Free at <a href="https://console.groq.com/keys" target="_blank" class="link">console.groq.com</a>. Stored on this computer, sent only to Groq.
             </p>
         </section>
 
@@ -43,27 +43,13 @@
 
         <!-- Mode Selector -->
         <section class="section">
-            <label class="label" for="mode-select">Enhancement Mode</label>
+            <label class="label" for="mode-select">Mode</label>
             <div class="select-wrap">
-                <select id="mode-select" class="select">
-                    <option value="auto">✦ Auto Detect (Default)</option>
-                    <option value="code">⟨/⟩ Code</option>
-                    <option value="image">◈ Image / Visual</option>
-                    <option value="video">▶ Video / Cinematic</option>
-                    <option value="creative">✍ Creative Writing</option>
-                    <option value="email">✉ Email</option>
-                    <option value="analytical">◎ Analytical</option>
-                    <option value="persona">◉ Persona / Character</option>
-                </select>
+                <select id="mode-select" class="select"></select>
                 <svg class="select-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                     stroke-width="2.5">
                     <polyline points="6 9 12 15 18 9" />
                 </svg>
-            </div>
-            <!-- Manual mode badge — shown when mode != auto -->
-            <div id="manual-badge" class="manual-badge" style="display:none">
-                <span class="manual-dot"></span>
-                <span id="manual-badge-text">Manual Mode Active</span>
             </div>
         </section>
 
@@ -71,15 +57,15 @@
 
         <!-- Modifier toggles -->
         <section class="section">
-            <p class="section-title">Modifiers</p>
+            <p class="section-title">Options</p>
 
             <div class="toggle-row">
                 <div class="toggle-info">
                     <span class="toggle-label">Strict Mode</span>
-                    <span class="toggle-desc">Compress &amp; clarify only — no expansions</span>
+                    <span class="toggle-desc">Shorten and clarify, add nothing</span>
                 </div>
                 <label class="switch">
-                    <input type="checkbox" id="toggle-strict" />
+                    <input type="checkbox" id="toggle-strict" aria-label="Strict Mode" />
                     <span class="slider"></span>
                 </label>
             </div>
@@ -87,10 +73,10 @@
             <div class="toggle-row" style="border-bottom:none">
                 <div class="toggle-info">
                     <span class="toggle-label">Creative Boost</span>
-                    <span class="toggle-desc">Richer vocabulary and vivid framing</span>
+                    <span class="toggle-desc">More vivid, specific wording</span>
                 </div>
                 <label class="switch">
-                    <input type="checkbox" id="toggle-creative" />
+                    <input type="checkbox" id="toggle-creative" aria-label="Creative Boost" />
                     <span class="slider"></span>
                 </label>
             </div>
@@ -100,17 +86,17 @@
 
         <!-- Last run info -->
         <section class="section section-row">
-            <span class="meta-label">Last Mode Used</span>
-            <span id="last-mode" class="meta-value">—</span>
+            <span class="meta-label">Last mode used</span>
+            <span id="last-mode" class="meta-value"></span>
         </section>
 
         <!-- Footer -->
         <footer class="footer">
-            <span>⌘ + Shift + E to enhance anywhere</span>
+            <span id="shortcut"></span>
         </footer>
 
     </div>
-    <script src="popup.js"></script>
+    <script type="module" src="popup.js"></script>
 </body>
 
 </html>

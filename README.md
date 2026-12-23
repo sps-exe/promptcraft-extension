@@ -1,103 +1,62 @@
-# PromptCraft Elite — Chrome Extension
+# PromptCraft for the browser
 
-> Enhance any AI prompt on ChatGPT, Claude, Grok, and more — right where you type.
+A Chrome extension that turns a rough prompt into a clear one, right inside the AI chat you are using.
 
----
+You type "plan my bakery's instagram", press **Enhance**, and the text box now holds a prompt that says who it is for, what to cover and how long it should be. You check it and press send.
 
-## Quick Start (Load Unpacked)
+There is also a [web version](https://sps-exe.github.io/promptcraft-web/) that needs no install.
 
-1. **Open Chrome** → navigate to `chrome://extensions`
-2. Enable **Developer mode** (top-right toggle)
-3. Click **Load unpacked**
-4. Select the `/promptcraft-extension` folder
-5. The PromptCraft icon appears in your toolbar
+<img src="docs/popup.webp" alt="The PromptCraft popup with the key, mode and options" width="340">
 
----
+## Where it works
 
-## Setup
+ChatGPT, Claude, Gemini, Grok, Perplexity, Mistral, Copilot and DeepSeek.
 
-1. Click the **PromptCraft icon** in the Chrome toolbar
-2. Paste your **Groq API key** (`gsk_…`) — get one free at [console.groq.com](https://console.groq.com)
-3. Click **Save** → status changes to **Connected ✓**
+It runs only on those sites. It cannot see any other page you visit.
 
----
+## Install
 
-## How to Use
+It is not on the Chrome Web Store, so you load it yourself:
 
-| Action | Result |
+1. [Download the code](https://github.com/sps-exe/promptcraft-extension/archive/refs/heads/main.zip) and unzip it.
+2. Open `chrome://extensions` and turn on **Developer mode** (top right).
+3. Click **Load unpacked** and choose the unzipped folder.
+4. Click the PromptCraft icon and paste a free [Groq API key](https://console.groq.com/keys).
+5. Reload any AI chat that was already open.
+
+This also works in Edge, Brave and other Chromium browsers.
+
+## Use it
+
+Write your prompt, then click **Enhance** above the text box or press `Alt+Shift+E`. The popup shows the shortcut, and you can change it at `chrome://extensions/shortcuts`. Press `Ctrl+Z` to get your own words back.
+
+| Option | What it does |
 |---|---|
-| Click into any AI chat textarea | Green **Enhance** button appears |
-| Click **Enhance** | Prompt is replaced with the enhanced version |
-| **⌘ + Shift + E** (Mac) / **Ctrl + Shift + E** (Win) | Enhances the focused textarea from keyboard |
+| Mode | Detects the kind of prompt (code, image, email...) or lets you fix one |
+| Strict Mode | Makes the prompt shorter and clearer, adds nothing |
+| Creative Boost | Uses more vivid, specific wording |
 
-### Works on
-- ChatGPT (chatgpt.com)
-- Claude (claude.ai)
-- Grok (grok.x.ai)
-- Gemini (gemini.google.com)
-- Perplexity, Mistral, and any site with a textarea
+## How it works
 
----
+- **It behaves like a paste.** Chat sites use rich text editors that ignore text placed there by code. PromptCraft hands the new prompt over as a paste, so the site keeps the line breaks and undo works.
+- **It never overwrites newer text.** If you keep typing while it works, the result goes to your clipboard instead.
+- **Your key stays with you.** It is stored on your computer and sent only to Groq, which writes the new prompt.
+- **One shared core.** `enhancer.js` is an exact copy of the file in [promptcraft-web](https://github.com/sps-exe/promptcraft-web), where its tests live.
 
-## Settings
-
-| Toggle | What it does |
-|---|---|
-| **Auto-Detect Mode** | Picks code/image/email/writing mode based on your prompt |
-| **Strict Mode** | No expansions — compress and clarify only |
-| **Creative Boost** | Richer vocabulary and vivid framing |
-
----
-
-## Configure API Endpoint
-
-By default the extension calls Groq directly. To use your own backend:
-
-Open `background.js` and update:
-```js
-const CONFIG = {
-  API_URL: "https://yourapp.com/api/enhance", // ← your endpoint
-  ...
-}
-```
-
-Your endpoint should accept `POST { prompt, settings }` and return `{ enhanced: "..." }`.
-
----
-
-## File Structure
+## Project layout
 
 ```
-promptcraft-extension/
-├── manifest.json     ← MV3 config, commands, permissions
-├── background.js     ← Groq API calls, fallback model, settings
-├── content.js        ← Floating button, textarea detection, MutationObserver
-├── content.css       ← Injected button + toast styles
-├── popup.html        ← Extension popup UI
-├── popup.js          ← Settings save/load, API key test
-├── styles.css        ← Popup dark theme styles
-└── icons/
-    ├── icon16.png
-    ├── icon48.png
-    └── icon128.png
+manifest.json    where the extension runs and what it may do
+content.js       the button, and swapping the text in the chat box
+background.js    talks to Groq
+enhancer.js      modes, instructions and the Groq request
+settings.js      saved options
+popup.*          the settings popup
 ```
 
----
+## Known limits
 
-## Keyboard Shortcut
+- Chat sites change their pages often. If the button stops appearing on one, please [open an issue](https://github.com/sps-exe/promptcraft-extension/issues).
+- Groq's free plan has a limit per minute and per day.
 
-`⌘ + Shift + E` (Mac) / `Ctrl + Shift + E` (Windows/Linux)
-
-To change it: `chrome://extensions/shortcuts`
-
----
-
-## Troubleshooting
-
-| Issue | Fix |
-|---|---|
-| Button doesn't appear | Make sure the textarea is at least 40px tall |
-| "No API key" error | Open popup and save your Groq key |
-| "Rate limit" error | Wait a few seconds, model auto-falls back |
-| Button overlaps text | It auto-repositions on scroll and resize |
-| ChatGPT doesn't detect change | The extension fires synthetic input events for React compatibility |
+Built by [Shaurya Pratap Singh](https://github.com/sps-exe).
