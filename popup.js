@@ -6,7 +6,7 @@ const save = (changes) => chrome.storage.local.set(changes);
 const labelOf = (id) => MODES.find((mode) => mode.id === id)?.label ?? 'None yet';
 
 function setStatus(state, text) {
-  $('api-status').className = `status-badge status-${state}`;
+  $('api-status').className = `status-${state}`;
   $('status-text').textContent = text;
 }
 
@@ -15,7 +15,7 @@ async function checkKey(apiKey) {
     setStatus('no-key', 'No key');
     return;
   }
-  setStatus('checking', 'Checking…');
+  setStatus('checking', 'Checking...');
   try {
     const response = await fetch('https://api.groq.com/openai/v1/models', { headers: { Authorization: `Bearer ${apiKey}` } });
     if (response.ok) setStatus('connected', 'Connected');
@@ -27,7 +27,7 @@ async function checkKey(apiKey) {
 
 const settings = await getSettings();
 $('api-key-input').value = settings.apiKey;
-$('mode-select').append(...MODES.map((mode) => new Option(`${mode.icon} ${mode.label}`, mode.id)));
+$('mode-select').append(...MODES.map((mode) => new Option(mode.label, mode.id)));
 $('mode-select').value = settings.mode;
 $('toggle-strict').checked = settings.strict;
 $('toggle-creative').checked = settings.creative;

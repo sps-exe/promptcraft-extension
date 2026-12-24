@@ -2,11 +2,15 @@
 
 A Chrome extension that turns a rough prompt into a clear one, right inside the AI chat you are using.
 
-You type "plan my bakery's instagram", press **Enhance**, and the text box now holds a prompt that says who it is for, what to cover and how long it should be. You check it and press send.
+You type "plan my bakery's instagram", press **Enhance**, and the text box now holds a prompt that says what to cover and in what form, with gaps for the facts only you know. You check it and press send.
 
 There is also a [web version](https://sps-exe.github.io/promptcraft-web/) that needs no install.
 
-<img src="docs/popup.webp" alt="The PromptCraft popup with the key, mode and options" width="340">
+![A rough prompt in a chat box is replaced by the corrected one](docs/film.webp)
+
+The film shows the real extension on a practice chat page, with a prepared answer.
+
+<img src="docs/popup.webp" alt="The PromptCraft popup with the key, the kind of prompt and two options" width="340">
 
 ## Where it works
 
@@ -32,9 +36,9 @@ Write your prompt, then click **Enhance** above the text box or press `Alt+Shift
 
 | Option | What it does |
 |---|---|
-| Mode | Detects the kind of prompt (code, image, email...) or lets you fix one |
-| Strict Mode | Makes the prompt shorter and clearer, adds nothing |
-| Creative Boost | Uses more vivid, specific wording |
+| Kind of prompt | Detects the kind of prompt (code, picture, email...) or lets you pick one |
+| Only shorten and clarify | Makes the prompt shorter and clearer, adds nothing |
+| More vivid wording | Uses more vivid, specific wording |
 
 ## How it works
 
@@ -51,6 +55,7 @@ content.js       the button, and swapping the text in the chat box
 background.js    talks to Groq
 enhancer.js      modes, instructions and the Groq request
 settings.js      saved options
+fonts/           Patrick Hand (SIL Open Font License)
 popup.*          the settings popup
 ```
 

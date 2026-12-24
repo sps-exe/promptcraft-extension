@@ -9,93 +9,38 @@
 </head>
 
 <body>
-    <div class="popup">
+    <header>
+        <h1>PromptCraft</h1>
+        <p id="api-status" class="status-unknown"><span id="status-text">Checking...</span></p>
+    </header>
 
-        <!-- Header -->
-        <header class="header">
-            <div class="logo">
-                <img src="icons/icon48.png" alt="PromptCraft" class="logo-icon" />
-                <div>
-                    <h1 class="logo-title">PromptCraft</h1>
-                    <p class="logo-sub">Prompt enhancer</p>
-                </div>
+    <main>
+        <p class="purpose">Write a rough prompt in your chat, press the green <b>Enhance</b> button, and the missing parts are written in.</p>
+
+        <form id="key-form">
+            <label for="api-key-input">Groq key</label>
+            <div class="row">
+                <input id="api-key-input" type="password" placeholder="gsk_..." autocomplete="off" spellcheck="false" />
+                <button>Save</button>
             </div>
-            <div id="api-status" class="status-badge status-unknown">
-                <span class="status-dot"></span>
-                <span id="status-text">Checking…</span>
-            </div>
-        </header>
+            <p class="hint">Groq runs the AI and has a free plan. Get a key at <a href="https://console.groq.com/keys" target="_blank">console.groq.com</a>. It stays on this computer and is sent only to Groq.</p>
+        </form>
 
-        <!-- API Key -->
-        <section class="section">
-            <label class="label" for="api-key-input">Groq API Key</label>
-            <form id="key-form" class="input-row">
-                <input id="api-key-input" type="password" placeholder="gsk_…" autocomplete="off" spellcheck="false"
-                    class="input" />
-                <button class="btn-primary btn-sm">Save</button>
-            </form>
-            <p class="hint">
-                Free at <a href="https://console.groq.com/keys" target="_blank" class="link">console.groq.com</a>. Stored on this computer, sent only to Groq.
-            </p>
-        </section>
+        <label for="mode-select">Kind of prompt</label>
+        <select id="mode-select"></select>
 
-        <div class="divider"></div>
+        <label class="option">
+            <input type="checkbox" id="toggle-strict" />
+            <span>Only shorten and clarify <small>Adds nothing new</small></span>
+        </label>
+        <label class="option">
+            <input type="checkbox" id="toggle-creative" />
+            <span>More vivid wording <small>Good for pictures and stories</small></span>
+        </label>
 
-        <!-- Mode Selector -->
-        <section class="section">
-            <label class="label" for="mode-select">Mode</label>
-            <div class="select-wrap">
-                <select id="mode-select" class="select"></select>
-                <svg class="select-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="2.5">
-                    <polyline points="6 9 12 15 18 9" />
-                </svg>
-            </div>
-        </section>
-
-        <div class="divider"></div>
-
-        <!-- Modifier toggles -->
-        <section class="section">
-            <p class="section-title">Options</p>
-
-            <div class="toggle-row">
-                <div class="toggle-info">
-                    <span class="toggle-label">Strict Mode</span>
-                    <span class="toggle-desc">Shorten and clarify, add nothing</span>
-                </div>
-                <label class="switch">
-                    <input type="checkbox" id="toggle-strict" aria-label="Strict Mode" />
-                    <span class="slider"></span>
-                </label>
-            </div>
-
-            <div class="toggle-row" style="border-bottom:none">
-                <div class="toggle-info">
-                    <span class="toggle-label">Creative Boost</span>
-                    <span class="toggle-desc">More vivid, specific wording</span>
-                </div>
-                <label class="switch">
-                    <input type="checkbox" id="toggle-creative" aria-label="Creative Boost" />
-                    <span class="slider"></span>
-                </label>
-            </div>
-        </section>
-
-        <div class="divider"></div>
-
-        <!-- Last run info -->
-        <section class="section section-row">
-            <span class="meta-label">Last mode used</span>
-            <span id="last-mode" class="meta-value"></span>
-        </section>
-
-        <!-- Footer -->
-        <footer class="footer">
-            <span id="shortcut"></span>
-        </footer>
-
-    </div>
+        <p>Last kind used: <b id="last-mode"></b></p>
+        <p id="shortcut"></p>
+    </main>
     <script type="module" src="popup.js"></script>
 </body>
 

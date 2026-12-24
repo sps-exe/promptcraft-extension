@@ -2,37 +2,37 @@
 // promptcraft-extension uses an exact copy of this file, so change both together.
 
 export const MODES = [
-  { id: 'auto', label: 'Auto Detect', icon: '✨', description: 'Picks the best mode for your prompt' },
+  { id: 'auto', label: 'Work it out for me', description: 'Finds the kind of prompt from your words' },
   {
-    id: 'image', label: 'Image', icon: '🖼️', description: 'Midjourney, DALL·E, Stable Diffusion', temperature: 0.7,
+    id: 'image', label: 'Image', description: 'Midjourney, DALL·E, Stable Diffusion', temperature: 0.7,
     guide: 'It is for an image generator. Write one flowing description, no headings or lists: subject first, then setting, composition, light, colours and style. Up to 80 words.'
   },
   {
-    id: 'video', label: 'Video', icon: '🎬', description: 'Sora, Runway, Kling, Veo', temperature: 0.7,
+    id: 'video', label: 'Video', description: 'Sora, Runway, Kling, Veo', temperature: 0.7,
     guide: 'It is for a video generator. Write one flowing description, no headings or lists: the scene, what moves, how the camera moves, light and mood. Up to 100 words.'
   },
   {
-    id: 'code', label: 'Code', icon: '💻', description: 'Programming and debugging', temperature: 0.2,
+    id: 'code', label: 'Code', description: 'Programming and debugging', temperature: 0.2,
     guide: 'It is a coding request. State the language only if the user named it or it is obvious. Spell out inputs, outputs and the edge cases that matter.'
   },
   {
-    id: 'writing', label: 'Writing', icon: '✍️', description: 'Stories, articles, scripts', temperature: 0.7,
+    id: 'writing', label: 'Writing', description: 'Stories, articles, scripts', temperature: 0.7,
     guide: 'It is a writing request. Make the audience, tone, length and structure clear where the user has implied them.'
   },
   {
-    id: 'analytical', label: 'Explain / Analyse', icon: '📊', description: 'Explain, compare, summarise', temperature: 0.3,
+    id: 'analytical', label: 'Explain / Analyse', description: 'Explain, compare, summarise', temperature: 0.3,
     guide: 'It asks for an explanation or analysis. Make the scope, depth and the form of the answer clear.'
   },
   {
-    id: 'email', label: 'Email', icon: '✉️', description: 'Drafts and replies', temperature: 0.4,
+    id: 'email', label: 'Email', description: 'Drafts and replies', temperature: 0.4,
     guide: 'It asks for an email or letter. Make the recipient, purpose, tone and length clear.'
   },
   {
-    id: 'persona', label: 'Role-play', icon: '🎭', description: 'Act as a person or character', temperature: 0.7,
+    id: 'persona', label: 'Role-play', description: 'Act as a person or character', temperature: 0.7,
     guide: 'It asks the AI to play a role. Keep that role, and make its knowledge, manner and limits clear.'
   },
   {
-    id: 'chat', label: 'General', icon: '💬', description: 'Everything else', temperature: 0.4,
+    id: 'chat', label: 'General', description: 'Everything else', temperature: 0.4,
     guide: ''
   }
 ];
@@ -41,30 +41,41 @@ const findMode = (id) => MODES.find((mode) => mode.id === id);
 
 // The sign that comes first in the prompt decides, because people name what they want early:
 // "summarize this article", "write a story about a video game".
+// Hindi words stand outside \b(...)\b, because \b only knows the Latin alphabet.
 const SIGNS = {
-  email: /\b(e-?mails?|cover letter|leave application|newsletter|subject line|(?:letter|message|reply|application) to)\b/,
-  code: /\b(code|coding|function|bug|debug|error|loop|api|sql|query|regex|algorithm|component|landing page|excel|formula|database|schema|python|javascript|typescript|java|react (?:app|component|hook)|in react|node\.?js|html|css|bash|(?:make|build|create|develop) (?:me )?an? (?:\w+ )?(?:app|website|game))\b|c\+\+/,
-  image: /\b(images?|pictures?|photos?|photograph|illustration|draw|drawing|sketch|painting|watercolou?r|logo|poster|wallpaper|midjourney|dall-?e|stable diffusion|render|portrait|cinematic|neon|4k|8k|dutch tilt)\b/,
-  video: /\b(videos?|animation|short film|drone shot|sora|runway|kling|veo)\b/,
-  writing: /\b((?<!news )story|stories|poem|essay|article|blog|novel|lyrics|captions?|speech|screenplay|(?:research |term )?paper|presentation)\b/,
+  email: /\b(e-?mails?|cover letter|leave application|newsletter|subject line|(?:letter|message|reply|application) to|chitthi)\b|ईमेल|चिट्ठी|पत्र लिख/,
+  code: /\b(code|coding|function|bug|debug|error|loop|api|sql|query|regex|algorithm|component|landing page|excel|formula|database|schema|python|javascript|typescript|java|react (?:app|component|hook)|in react|node\.?js|html|css|bash|(?:make|build|create|develop) (?:me )?an? (?:\w+ )?(?:app|website|game)|(?:app|website) bana\w*)\b|c\+\+|कोड/,
+  image: /\b(images?|pictures?|photos?|photograph|thumbnail|tasveer|tasvir|illustration|draw|drawing|sketch|painting|watercolou?r|logo|poster|wallpaper|midjourney|dall-?e|stable diffusion|render|portrait|cinematic|neon|4k|8k|dutch tilt)\b|तस्वीर|फ़ोटो|फोटो|चित्र/,
+  video: /\b(videos?|reels?|animation|short film|drone shot|sora|runway|kling|veo)\b|वीडियो/,
+  writing: /\b((?<!news )story|stories|poem|essay|article|blog|novel|lyrics|captions?|speech|screenplay|my resume|resume (?:for|of)|cv|(?:research |term )?paper|presentation|ppt|kahani|kavita|shayari|nibandh)\b|कहानी|कविता|शायरी|निबंध/,
   analytical: /\b(explain|analy[sz]e|compare|summari[sz]e|summary|evaluate|pros and cons|difference between|why|how do(?:es)?)\b/
 };
 const PERSONA = /\b(act as|pretend (?:to be|you are|you're)|role-?play|you are (?:now )?an?|in character)\b/;
 const QUESTION = /^(how|what|which|when|where|who|should|is|are|can i|do i)\b/;
 
-export function detectMode(prompt) {
-  const text = prompt.trim().toLowerCase();
-  if (PERSONA.test(text)) return 'persona';
+const LEARNING = /\b((?:want|how) to learn|help me learn|teach me|(?:seekh|sikh)n[aie]|(?:sikha|samjha)o)\b|समझा|सिखा|सीखना/;
 
-  let first = { mode: '', at: Infinity };
+/** Finds the word that gives the kind of prompt away. "word" is empty when nothing matched. */
+export function readKind(prompt) {
+  const text = prompt.trim().toLowerCase();
+  // These win wherever they stand: "mujhe python seekhna hai" wants a lesson, not code.
+  for (const [mode, sign] of [['persona', PERSONA], ['analytical', LEARNING]]) {
+    const found = sign.exec(text);
+    if (found) return { mode, word: found[0] };
+  }
+
+  let first = { mode: '', word: '', at: Infinity };
   for (const [mode, sign] of Object.entries(SIGNS)) {
     // "How do I take better photos" wants advice, not a photo.
     if (QUESTION.test(text) && ['image', 'video', 'writing'].includes(mode)) continue;
-    const at = text.search(sign);
-    if (at >= 0 && at < first.at) first = { mode, at };
+    const found = sign.exec(text);
+    if (found && found.index < first.at) first = { mode, word: found[0], at: found.index };
   }
-  return first.mode || (/\bwrite\b/.test(text) ? 'writing' : 'chat');
+  if (first.mode) return { mode: first.mode, word: first.word };
+  return /\bwrite\b/.test(text) ? { mode: 'writing', word: 'write' } : { mode: 'chat', word: '' };
 }
+
+export const detectMode = (prompt) => readKind(prompt).mode;
 
 export function buildMessages(prompt, { mode, style = '', strict = false, creative = false }) {
   const rules = [
@@ -125,10 +136,10 @@ async function* readStream(body) {
   }
 }
 
-async function request(apiKey, body) {
+async function request(apiKey, body, send) {
   let response;
   try {
-    response = await fetch(`${API}/chat/completions`, {
+    response = await send(`${API}/chat/completions`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
@@ -148,8 +159,9 @@ async function request(apiKey, body) {
 
 /**
  * Returns { text, mode, model }. `onText` receives the text so far while it is being written.
+ * `send` can stand in for the network. The demo on the web page uses it to run this same code.
  */
-export async function enhance(prompt, { apiKey, mode = 'auto', onText = () => {}, ...options }) {
+export async function enhance(prompt, { apiKey, mode = 'auto', onText = () => {}, send = fetch, ...options }) {
   const usedMode = findMode(mode) && mode !== 'auto' ? mode : detectMode(prompt);
   const body = {
     messages: buildMessages(prompt, { ...options, mode: usedMode }),
@@ -163,11 +175,11 @@ export async function enhance(prompt, { apiKey, mode = 'auto', onText = () => {}
   let model = MODELS[0];
   let response;
   try {
-    response = await request(apiKey, { ...body, model });
+    response = await request(apiKey, { ...body, model }, send);
   } catch (error) {
     if (error.status !== 429 && !(error.status >= 500)) throw error;
     model = MODELS[1];
-    response = await request(apiKey, { ...body, model });
+    response = await request(apiKey, { ...body, model }, send);
   }
 
   let text = '';
