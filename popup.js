@@ -15,6 +15,10 @@ async function checkKey(apiKey) {
     setStatus('no-key', 'No key');
     return;
   }
+  if (!/^[\x21-\x7e]+$/.test(apiKey)) {
+    setStatus('error', 'Wrong key');
+    return;
+  }
   setStatus('checking', 'Checking...');
   try {
     const response = await fetch('https://api.groq.com/openai/v1/models', { headers: { Authorization: `Bearer ${apiKey}` } });

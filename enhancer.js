@@ -102,7 +102,7 @@ export function buildMessages(prompt, { mode, style = '', strict = false, creati
 /** Removes wrapping that models sometimes add around the answer. */
 export function cleanAnswer(text) {
   let result = text.trim().replace(/^<prompt>\s*|\s*<\/prompt>$/g, '');
-  result = result.replace(/^(?:\*\*)?(?:here(?:'s| is) (?:the|your) )?(?:enhanced|improved|rewritten) prompt:?(?:\*\*)?:?\s*\n+/i, '');
+  result = result.replace(/^(?:(?:sure|certainly|of course|absolutely)[!,.]\s*)?(?:\*\*)?(?:here(?:'s| is) (?:the|your) )?(?:enhanced|improved|rewritten) prompt(?:(?::\*\*|\*\*:|:)\s*|(?:\*\*)?[ \t]*\n+)/i, '');
   const quoted = /^"([^"]*)"$/s.exec(result);
   return (quoted ? quoted[1] : result).trim();
 }
@@ -137,6 +137,8 @@ async function* readStream(body) {
 }
 
 async function request(apiKey, body, send) {
+  // A pasted curly quote or hidden space cannot be sent, and would look like a network problem.
+  if (!/^[\x21-\x7e]+$/.test(apiKey)) throw Object.assign(new Error(ERRORS[401]), { status: 401 });
   let response;
   try {
     response = await send(`${API}/chat/completions`, {
